@@ -1,19 +1,15 @@
 {
-  "buildCommand": "python backend/manage.py collectstatic --noinput",
+  "buildCommand": "python backend/manage.py migrate --noinput && python backend/manage.py collectstatic --noinput",
   "builds": [
     {
-      "src": "backend/api/index.py",
+      "src": "api/index.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
-      "src": "/static/(.*)",
-      "dest": "/backend/staticfiles/$1"
-    },
-    {
       "src": "/(.*)",
-      "dest": "/backend/api/index.py"
+      "dest": "/api/index.py"
     }
   ]
 }
