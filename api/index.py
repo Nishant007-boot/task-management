@@ -10,9 +10,14 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'taskmanager.settings')
 
 import django
 from django.core.wsgi import get_wsgi_application
-from django.core.management import call_command
 
 django.setup()
-call_command('migrate', interactive=False, verbosity=0)
+
+from django.db import connection
+from tasks.models import Task
+
+if 'tasks_task' not in connection.introspection.table_names():
+    with connection.schema_editor() as schema_editor:
+        schema_editor.create_model(Task)
 
 app = get_wsgi_application()
