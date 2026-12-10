@@ -78,7 +78,11 @@ WSGI_APPLICATION = 'taskmanager.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': (
+            Path('/tmp/task-manager.sqlite3')
+            if os.environ.get('VERCEL')
+            else BASE_DIR / 'db.sqlite3'
+        ),
     }
 }
 
