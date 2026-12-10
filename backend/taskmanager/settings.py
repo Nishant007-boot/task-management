@@ -1,4 +1,5 @@
 import os
+import shutil
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -75,14 +76,18 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'taskmanager.wsgi.application'
 
+if os.environ.get('VERCEL'):
+    VERCEL_DATABASE = Path('/tmp/task-manager.sqlite3')
+    SOURCE_DATABASE = BASE_DIR / 'db.sqlite3'
+    if SOURCE_DATABASE.exists() and not VERCEL_DATABASE.exists():
+        shutil.copyfile(SOURCE_DATABASE, VERCEL_DATABASE)
+else:
+    VERCEL_DATABASE = BASE_DIR / 'db.sqlite3'
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': (
-            Path('/tmp/task-manager.sqlite3')
-            if os.environ.get('VERCEL')
-            else BASE_DIR / 'db.sqlite3'
-        ),
+        'NAME': VERCEL_DATABASE,
     }
 }
 

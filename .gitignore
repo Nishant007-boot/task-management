@@ -3,7 +3,6 @@
 .vscode/
 __pycache__/
 *.py[cod]
-*.sqlite3
 backend/staticfiles/
 .env
 .env.*
